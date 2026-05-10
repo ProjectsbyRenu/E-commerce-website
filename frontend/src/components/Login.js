@@ -23,7 +23,7 @@ const Login = () => {
     e.preventDefault();
     try
     {
-      const response= await fetch("http://localhost:3001/login",{
+      const response= await fetch("http://localhost:3000/user/login",{
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -32,16 +32,18 @@ const Login = () => {
       });
        const data = await response.json();
        console.log(data)
-       if(data.success){
-      alert(data.message);
-       window.location.href="/"
-       }
+      
+  if (data.success) {
+    alert(data.message);
+    localStorage.setItem("token",data.token)
+    window.location.href = "/";
+  }
        else{
         alert(data.message)
        }
     }
     catch(error){
-      setMessage(error)
+      setMessage(error.message)
 
     }
   };

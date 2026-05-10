@@ -14,13 +14,12 @@ const SignIn = () => {
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState({});
 
-  // Handle input change
   const handleChange = (e) => {
     const { id, value } = e.target;
     setFormData({ ...formData, [id]: value });
   };
 
-  // Form validation
+ 
   const validateForm = () => {
     const newErrors = {};
     const { username, email,number, password} = formData;
@@ -42,26 +41,31 @@ const SignIn = () => {
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
      return;
-    } try
-    {
-      const response= await fetch("http://localhost:3001/signin",{
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(formData)
-      });
-       const data = await response.json();
-       console.log(data)
-       if(data.success){
-      alert(data.message);
-       window.location.href="/"
-       }
-    }
-    catch(error){
-      setMessage(error)
+    } try {
+  const response = await fetch("http://localhost:3000/user/register", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    credentials:"include",
+    body: JSON.stringify(formData)
+  });
 
-    }
+  const data = await response.json();
+
+  if (!response.ok) {
+    setMessage(data.message || "Something went wrong");
+    return;
+  }
+
+  if (data.success) {
+    alert(data.message);
+    window.location.href = "/";
+  }
+
+} catch (error) {
+  setMessage(error.message); // ✅ FIXED
+}
   };
 
 

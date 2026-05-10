@@ -1,4 +1,4 @@
-import logo from './logo.svg';
+// import logo from './logo.svg';
 import './App.css';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
@@ -9,12 +9,15 @@ import About from './components/About';
 import Cart from './components/Cart';
 import Login from './components/Login';
 import SignIn from './components/SignIn'
+// import Profile from './components/Profile';
 import Spla from './components/Spla';
 import Products from './components/Products';
 import Kids from './components/Kids';
+import Addproduct from './components/AddProduct'
+import Profile from './components/Profile'
 // import CartContext from './components/CartContext';
 
-import { Router, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import { useState,useEffect } from 'react';
 
  
@@ -55,6 +58,8 @@ function App() {
           <Route path='/Cart' element={<Cart />} />
           <Route path='/Login' element={<Login />} />
           <Route path='/SignIn' element={<SignIn />} />
+          <Route path='/addproduct' element={<Addproduct />} />
+           <Route path='/profile' element={<Profile />} />
           
         </Routes></div>}
       

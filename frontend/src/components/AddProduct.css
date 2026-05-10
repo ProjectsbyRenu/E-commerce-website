@@ -1,0 +1,112 @@
+
+.add-product-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("https://i.pinimg.com/originals/b7/d6/8c/b7d68cdf1b8af238860fba71514eda5a.gif");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+
+.add-product-container {
+  width: 520px;
+  padding: 30px;
+  border-radius: 15px;
+
+  background: rgba(255, 255, 255, 0.1); 
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  color: white;
+}
+
+/* HEADER */
+.add-product-header {
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+
+.section-title {
+  font-size: 15px;
+  margin: 15px 0 10px;
+  opacity: 0.8;
+}
+
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+
+.input-field {
+  width: 100%;
+  padding: 12px;
+  background: rgba(2, 49, 34, 0.119);
+  border: none;
+  border-radius: 50px;
+  outline: none;
+  color: rgba(34, 2, 2, 0.823);
+  font-size: 14px;
+}
+
+
+.input-field::placeholder {
+  color: #1903038a;
+}
+
+/* ROW */
+.row {
+  display: flex;
+ 
+}
+
+.row .input-group {
+  flex: 1;
+
+}
+
+.file-input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 30px;
+ background: rgba(2, 49, 34, 0.119);
+color: rgba(34, 2, 2, 0.699);
+  cursor: pointer;
+}
+
+select.input-field {
+ color: rgba(34, 2, 2, 0.699);
+}
+
+
+.submit-btn {
+   width: 100%;
+  height: 50px;
+  background: #ececec;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: #ddd;
+}
+
+/* .error {
+  color: red;
+  font-size: 0.9rem;
+}
+.success {
+  color: green;
+  font-size: 5px;
+  font-weight: bold;
+} */
