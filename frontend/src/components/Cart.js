@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+
+
 
 const Cart = () => {
+
+  const navigate = useNavigate();
 
   const [cartItems, setCartItems] = useState([]);
 
@@ -18,8 +24,6 @@ const Cart = () => {
       );
 
       const data = await response.json();
-
-      console.log(data);
 
       if (data.success) {
 
@@ -39,7 +43,7 @@ const Cart = () => {
 
   }, []);
 
-  // INCREASE QUANTITY
+  // INCREASE QTY
   const increaseQty = async (productId) => {
 
     try {
@@ -61,7 +65,7 @@ const Cart = () => {
         }
       );
 
-      fetchCart();
+      await fetchCart();
 
     } catch (error) {
 
@@ -69,7 +73,7 @@ const Cart = () => {
     }
   };
 
-  // DECREASE QUANTITY
+  // DECREASE QTY
   const decreaseQty = async (productId) => {
 
     try {
@@ -91,7 +95,7 @@ const Cart = () => {
         }
       );
 
-      fetchCart();
+      await fetchCart();
 
     } catch (error) {
 
@@ -99,7 +103,7 @@ const Cart = () => {
     }
   };
 
-  // REMOVE PRODUCT
+  // REMOVE ITEM
   const removeItem = async (productId) => {
 
     try {
@@ -121,7 +125,7 @@ const Cart = () => {
         }
       );
 
-      fetchCart();
+      await fetchCart();
 
     } catch (error) {
 
@@ -129,7 +133,7 @@ const Cart = () => {
     }
   };
 
-  // TOTAL AMOUNT
+  // TOTAL MRP
   const totalAmount = cartItems.reduce((total, item) => {
 
     return (
@@ -139,11 +143,29 @@ const Cart = () => {
 
   }, 0);
 
-  // DISCOUNT
-  const discount = totalAmount * 0.2;
+  // TOTAL DISCOUNT
+  const discount = cartItems.reduce((total, item) => {
 
-  // FINAL PRICE
-  const finalAmount = totalAmount - discount + 20;
+    const price =
+      item.productId.productprice;
+
+    const productDiscount =
+      item.productId.productdiscount;
+
+    const quantity =
+      item.quantity;
+
+    const discountAmount =
+      (price * productDiscount / 100)
+      * quantity;
+
+    return total + discountAmount;
+
+  }, 0);
+
+  // FINAL AMOUNT
+  const finalAmount =
+    totalAmount - discount + 20;
 
   return (
 
@@ -181,133 +203,163 @@ const Cart = () => {
           {/* LEFT SIDE */}
           <div style={{ flex: 2 }}>
 
-            {cartItems.map((item) => (
+            {cartItems.map((item) => {
 
-              <div
-                key={item.productId._id}
-                style={{
-                  background: "white",
-                  borderRadius: "20px",
-                  padding: "20px",
-                  marginBottom: "20px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "30px",
-                  boxShadow: "0 2px 10px rgba(0,0,0,0.1)"
-                }}
-              >
+              // DISCOUNTED PRICE
+              const discountedPrice =
+                item.productId.productprice -
+                (
+                  item.productId.productprice *
+                  item.productId.productdiscount
+                ) / 100;
 
-                {/* IMAGE */}
-                <img
-                  src={`http://localhost:3000/images/${item.productId.productimage}`}
-                  alt={item.productId.productname}
+              return (
+
+                <div
+                  key={item.productId._id}
                   style={{
-                    width: "250px",
-                    height: "220px",
-                    objectFit: "cover",
-                    borderRadius: "15px"
+                    background: "white",
+                    borderRadius: "20px",
+                    padding: "20px",
+                    marginBottom: "20px",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "30px",
+                    boxShadow: "0 2px 10px rgba(0,0,0,0.1)"
                   }}
-                />
+                >
 
-                {/* PRODUCT INFO */}
-                <div>
-
-                  <h2
+                  {/* IMAGE */}
+                  <img
+                    src={`http://localhost:3000/images/${item.productId.productimage}`}
+                    alt={item.productId.productname}
                     style={{
-                      marginBottom: "10px"
+                      width: "250px",
+                      height: "220px",
+                      objectFit: "cover",
+                      borderRadius: "15px"
                     }}
-                  >
-                    {item.productId.productname}
-                  </h2>
+                  />
 
-                  <h3
-                    style={{
-                      color: "#555",
-                      marginBottom: "25px"
-                    }}
-                  >
-                    ₹ {item.productId.productprice}
-                  </h3>
+                  {/* PRODUCT INFO */}
+                  <div>
 
-                  {/* QUANTITY */}
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "15px"
-                    }}
-                  >
+                    <h2>
+                      {item.productId.productname}
+                    </h2>
 
-                    {/* DECREASE */}
-                    <button
-                      onClick={() =>
-                        decreaseQty(item.productId._id)
-                      }
+                    {/* ORIGINAL PRICE */}
+                    <p
                       style={{
-                        width: "40px",
-                        height: "40px",
-                        border: "none",
-                        borderRadius: "5px",
-                        fontSize: "20px",
-                        cursor: "pointer"
+                        textDecoration: "line-through",
+                        color: "gray",
+                        marginTop: "10px"
                       }}
                     >
-                      -
-                    </button>
+                      ₹ {item.productId.productprice}
+                    </p>
 
-                    {/* QUANTITY */}
-                    <span
+                    {/* DISCOUNTED PRICE */}
+                    <h3
                       style={{
-                        fontSize: "22px",
+                        color: "green",
+                        marginTop: "5px"
+                      }}
+                    >
+                      ₹ {discountedPrice}
+                    </h3>
+
+                    {/* DISCOUNT PERCENT */}
+                    <p
+                      style={{
+                        color: "red",
                         fontWeight: "bold"
                       }}
                     >
-                      {item.quantity}
-                    </span>
+                      {item.productId.productdiscount}% OFF
+                    </p>
 
-                    {/* INCREASE */}
-                    <button
-                      onClick={() =>
-                        increaseQty(item.productId._id)
-                      }
+                    {/* QUANTITY */}
+                    <div
                       style={{
-                        width: "40px",
-                        height: "40px",
-                        border: "none",
-                        borderRadius: "5px",
-                        fontSize: "20px",
-                        cursor: "pointer"
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "15px",
+                        marginTop: "20px"
                       }}
                     >
-                      +
-                    </button>
 
-                    {/* REMOVE */}
-                    <button
-                      onClick={() =>
-                        removeItem(item.productId._id)
-                      }
-                      style={{
-                        padding: "10px 25px",
-                        backgroundColor: "#ff2d55",
-                        color: "white",
-                        border: "none",
-                        borderRadius: "5px",
-                        cursor: "pointer",
-                        fontWeight: "bold",
-                        marginLeft: "10px"
-                      }}
-                    >
-                      Remove
-                    </button>
+                      {/* DECREASE */}
+                      <button
+                        onClick={() =>
+                          decreaseQty(item.productId._id)
+                        }
+                        style={{
+                          width: "40px",
+                          height: "40px",
+                          border: "none",
+                          borderRadius: "5px",
+                          fontSize: "20px",
+                          cursor: "pointer"
+                        }}
+                      >
+                        -
+                      </button>
+
+                      {/* QTY */}
+                      <span
+                        style={{
+                          fontSize: "22px",
+                          fontWeight: "bold"
+                        }}
+                      >
+                        {item.quantity}
+                      </span>
+
+                      {/* INCREASE */}
+                      <button
+                        onClick={() =>
+                          increaseQty(item.productId._id)
+                        }
+                        style={{
+                          width: "40px",
+                          height: "40px",
+                          border: "none",
+                          borderRadius: "5px",
+                          fontSize: "20px",
+                          cursor: "pointer"
+                        }}
+                      >
+                        +
+                      </button>
+
+                      {/* REMOVE */}
+                      <button
+                        onClick={() =>
+                          removeItem(item.productId._id)
+                        }
+                        style={{
+                          padding: "10px 25px",
+                          backgroundColor: "#ff2d55",
+                          color: "white",
+                          border: "none",
+                          borderRadius: "5px",
+                          cursor: "pointer",
+                          fontWeight: "bold",
+                          marginLeft: "10px"
+                        }}
+                      >
+                        Remove
+                      </button>
+
+                    </div>
 
                   </div>
 
                 </div>
 
-              </div>
-
-            ))}
+              );
+            })}
 
           </div>
 
@@ -331,7 +383,7 @@ const Cart = () => {
               Price Breakdown
             </h2>
 
-            {/* TOTAL MRP */}
+            {/* TOTAL */}
             <div
               style={{
                 display: "flex",
@@ -352,7 +404,10 @@ const Cart = () => {
               }}
             >
               <span>Discount</span>
-              <span>₹ {discount}</span>
+
+              <span style={{ color: "green" }}>
+                - ₹ {discount}
+              </span>
             </div>
 
             {/* PLATFORM FEE */}
@@ -389,7 +444,7 @@ const Cart = () => {
 
             <hr />
 
-            {/* FINAL TOTAL */}
+            {/* FINAL */}
             <div
               style={{
                 display: "flex",
@@ -412,21 +467,22 @@ const Cart = () => {
 
             </div>
 
-            {/* CHECKOUT BUTTON */}
+            {/* BUTTON */}
             <button
-              style={{
-                width: "100%",
-                padding: "15px",
-                backgroundColor: "black",
-                color: "white",
-                border: "none",
-                borderRadius: "10px",
-                fontSize: "20px",
-                cursor: "pointer"
-              }}
-            >
-              Checkout
-            </button>
+  onClick={() => navigate("/checkout")}
+  style={{
+    width: "100%",
+    padding: "15px",
+    backgroundColor: "black",
+    color: "white",
+    border: "none",
+    borderRadius: "10px",
+    fontSize: "20px",
+    cursor: "pointer"
+  }}
+>
+  Checkout
+</button>
 
           </div>
 

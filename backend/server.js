@@ -8,6 +8,7 @@ const cors= require("cors")
 const userRouter=require("./routes/userRouter")
 const productRouter = require("./routes/productRouter")
 const cartRouter = require("./routes/cartRouter")
+const orderRouter = require ("./routes/orderRouter")
 
 require("dotenv").config();
 
@@ -25,6 +26,7 @@ app.use(express.urlencoded({extended:true}))
 app.use(express.static(path.join(__dirname,"public")))
 
 app.use("/cart",cartRouter)
+app.use("/order",orderRouter)
 app.use("/user",userRouter)
 app.use("/product",productRouter)
 

@@ -15,6 +15,7 @@ import Products from './components/Products';
 import Kids from './components/Kids';
 import Addproduct from './components/AddProduct'
 import Profile from './components/Profile'
+import Checkout from './components/Checkout';
 // import CartContext from './components/CartContext';
 
 import { Route, Routes } from 'react-router-dom';
@@ -60,6 +61,10 @@ function App() {
           <Route path='/SignIn' element={<SignIn />} />
           <Route path='/addproduct' element={<Addproduct />} />
            <Route path='/profile' element={<Profile />} />
+           <Route
+  path="/checkout"
+  element={<Checkout />}
+/>
           
         </Routes></div>}
       
