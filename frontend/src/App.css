@@ -358,6 +358,8 @@ p {
     margin-top: auto;
     font-size: 18px; 
     color: #ffffff;
+    
+    padding: 10px 15px 10px 15px;
     transition: color 0.3s ease; 
 }
 

@@ -15,6 +15,8 @@ import './Navbar.css'
 
 const Home = () => {
 
+  
+
   const images = [
     'https://i.pinimg.com/236x/45/0b/69/450b69fd771ab767abfa33348f89a4bb.jpg',
     'https://i.pinimg.com/236x/aa/fb/2d/aafb2d61742d510941a15621b13da33d.jpg',
@@ -195,23 +197,23 @@ const Home = () => {
         >
         <div className="features-section">
           <div className="feature">
-            <div className="icon1">📅</div>
+            <div className="icon1"></div>
             <h3>Book An Appointment</h3>
             <p>At imperdiet dui accumsan sit amet nulla risus est ultricies quis.</p>
           </div>
           <div className="feature">
-            <div className="icon1">🛍️</div>
-            <h3>Pick Up In Store</h3>
+            <div className="icon1"></div>
+            <h3>Pick Up In <br /> Store</h3>
             <p>At imperdiet dui accumsan sit amet nulla risus est ultricies quis.</p>
           </div>
           <div className="feature">
-            <div className="icon1">🎁</div>
-            <h3>Special Packaging</h3>
+            <div className="icon1"></div>
+            <h3>Special <br /> Packaging</h3>
             <p>At imperdiet dui accumsan sit amet nulla risus est ultricies quis.</p>
           </div>
           <div className="feature">
-            <div className="icon1">🔄</div>
-            <h3>Free Global Returns</h3>
+            <div className="icon1"></div>
+            <h3>Free Global <br /> Returns</h3>
             <p>At imperdiet dui accumsan sit amet nulla risus est ultricies quis.</p>
           </div>
         </div>
@@ -244,7 +246,7 @@ const Home = () => {
         <NavLink to="/Kids">
         <button className="button" data-text="Awesome">
           <span className="actual-text">&nbsp;See more&nbsp;</span>
-          <span aria-hidden="true" className="hover-text">&nbsp;SeeMore&nbsp;</span>
+          <span aria-hidden="true" className="hover-text">See More</span>
           </button>
         </NavLink>
                </center>
@@ -287,7 +289,7 @@ const Home = () => {
                     </div>
 
                     <div className="block1-txt-child2 p-b-4 trans-05">
-                      <div className="block1-link stext-101 cl0 trans-09 " style={{marginLeft:"150px",marginRight:"150px",borderRadius:"25px"}}>
+                      <div className="block1-link stext-101 cl0 trans-09 " style={{marginLeft:"150px",marginRight:"150px",borderRadius:"100%"}}>
                        Watch Now
                       </div>
                     </div>
@@ -311,7 +313,7 @@ const Home = () => {
                   </div>
 
                   <div className="block1-txt-child2 p-b-4 trans-05">
-                    <div className="block1-link stext-101 cl0 trans-09" style={{ marginLeft: "150px", marginRight: "150px", borderRadius: "25px" }}>
+                    <div className="block1-link stext-101 cl0 trans-09" style={{ marginLeft: "150px", marginRight: "150px", borderRadius: "100%" }}>
                       Watch Now
                     </div>
 
@@ -338,7 +340,7 @@ const Home = () => {
                     </div>
 
                     <div className="block1-txt-child2 p-b-4 trans-05">
-                    <div className="block1-link stext-101 cl0 trans-09" style={{ marginLeft: "150px", marginRight: "150px", borderRadius: "25px" }}>
+                    <div className="block1-link stext-101 cl0 trans-09" style={{ marginLeft: "150px", marginRight: "150px", borderRadius: "100%" }}>
                         Watch Now
                       </div>
                     </div>
@@ -362,7 +364,7 @@ const Home = () => {
       <br></br>
       <br></br>
       
-      <center><h1>traditional</h1></center>
+      <center><h1>Traditional</h1></center>
       <div data-aos="flip-left"
         data-aos-easing="ease-out-cubic"
         data-aos-duration="2000">

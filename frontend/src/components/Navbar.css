@@ -83,6 +83,7 @@ header a{
     background-color: red;
     font-family: Poppins;
     font-weight: 500;
+    color: #eee;
     height: 60px;
      border: 2px solid #fff;
 }
@@ -376,7 +377,7 @@ header a{
   border-right: var(--border-right) solid var(--animation-color);
   overflow: hidden;
   transition: 0.5s;
-  -webkit-text-stroke: 1px var(--animation-color);
+  /* -webkit-text-stroke: 1px var(--animation-color); */
 }
 /* hover */
 .button:hover .hover-text {
